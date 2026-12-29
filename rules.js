@@ -1,0 +1,15 @@
+const DEFAULT_RULES = {
+  'A':  { name: 'Waterfall',         text: 'Everyone drinks! Keep going until the person before you stops. None may rest until the sovereign decrees it.' },
+  '2':  { name: 'You',               text: 'Point thy finger. They drink. Thy royal decree is law and none may question it.' },
+  '3':  { name: 'Me',                text: 'Take a sip, brave soul. The court watches in silence. Thou hast earned this burden.' },
+  '4':  { name: 'Floor',             text: 'Last person to touch the floor drinks. Touch the earth or face the consequences. Dignity perished long ago.' },
+  '5':  { name: 'Guys',              text: 'All gentlemen of the court drink forthwith. No exemptions. No appeals.' },
+  '6':  { name: 'Chicks',            text: 'All ladies of the court drink forthwith. The decree is absolute.' },
+  '7':  { name: 'Heaven',            text: 'Last one to raise their hand to the heavens drinks. Reach for glory or swallow shame.' },
+  '8':  { name: 'Mate',              text: 'Choose a drinking partner. You drink together henceforth — every draw, every sip, bound by this unholy pact.' },
+  '9':  { name: 'Rhyme',             text: 'Say a word. Everyone rhymes in turn. Stumble? Drink. The jester shows no mercy to the tongue-tied.' },
+  '10': { name: 'Categories',        text: 'Name a category. Go around until someone fails. They drink. Knowledge is power. Ignorance is alcohol.' },
+  'J':  { name: 'Never Have I Ever', text: 'Three fingers up. Say things thou hast done. Lose a finger per sin confessed. Zero fingers? Drain thy cup, thou magnificent wretch.' },
+  'Q':  { name: 'Question Master',   text: 'Thou art now the Question Master. Anyone who answers thy questions must drink. Wield this power carelessly.' },
+  'K':  { name: 'King\'s Cup',       text: 'Pour some of thy drink into the King\'s Cup. The drawer of the 4th King must drink the whole cup. May fortune favour the brave — or the foolish.' },
+};

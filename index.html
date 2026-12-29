@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>King's Cup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Cinzel:wght@400;700&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ── Loading Screen ──────────────────────────────────── -->
+<div id="loading-screen">
+<div class="loading-letters">
+    <div class="letter-row">
+      <img class="letter-tile" src="assets/letters/K.png" alt="K">
+      <img class="letter-tile" src="assets/letters/I.png" alt="I">
+      <img class="letter-tile" src="assets/letters/N.png" alt="N">
+      <img class="letter-tile" src="assets/letters/G.png" alt="G">
+      <img class="letter-tile" src="assets/letters/S.png" alt="S">
+    </div>
+    <div class="letter-row">
+      <img class="letter-tile" src="assets/letters/C.png" alt="C">
+      <img class="letter-tile" src="assets/letters/U.png" alt="U">
+      <img class="letter-tile" src="assets/letters/P.png" alt="P">
+    </div>
+  </div>
+  <div class="loading-footer">
+    <p class="loading-tagline">Draw a card. Face thy fate.</p>
+    <p class="loading-tap">Tap to begin</p>
+  </div>
+</div>
+
+<div id="app">
+
+  <!-- Header -->
+  <header id="header">
+    <div class="header-letters">
+      <div class="header-letter-row">
+        <img class="header-letter" src="assets/letters/K.png" alt="K">
+        <img class="header-letter" src="assets/letters/I.png" alt="I">
+        <img class="header-letter" src="assets/letters/N.png" alt="N">
+        <img class="header-letter" src="assets/letters/G.png" alt="G">
+        <img class="header-letter" src="assets/letters/S.png" alt="S">
+      </div>
+      <div class="header-letter-row">
+        <img class="header-letter" src="assets/letters/C.png" alt="C">
+        <img class="header-letter" src="assets/letters/U.png" alt="U">
+        <img class="header-letter" src="assets/letters/P.png" alt="P">
+      </div>
+    </div>
+    <p class="subtitle">Draw a card. Face thy fate.</p>
+  </header>
+
+  <!-- ── Play Tab ─────────────────────────────────────── -->
+  <section id="tab-play" class="tab-content active">
+    <div id="play-area">
+
+      <!-- Card -->
+      <div id="card-display" class="card card-back" role="button" aria-label="Draw a card" tabindex="0"></div>
+
+      <!-- Rule reveal panel -->
+      <div id="rule-panel">
+        <div class="rule-placeholder">Draw a card to reveal thy fate.</div>
+      </div>
+
+      <!-- Buttons -->
+      <div id="action-row">
+        <button id="new-game-btn" type="button" class="btn-secondary" onclick="initGame()">
+          <span class="btn-icon-wrap"></span>
+          <span class="btn-label">NEW GAME</span>
+        </button>
+      </div>
+
+
+    </div>
+  </section>
+
+  <!-- ── Rules Tab ────────────────────────────────────── -->
+  <section id="tab-rules" class="tab-content">
+    <p class="rules-tab-header">The Laws of the Court — Edit at will</p>
+    <div id="rules-grid"></div>
+  </section>
+
+  <!-- ── History Tab ──────────────────────────────────── -->
+  <section id="tab-history" class="tab-content">
+    <p class="history-tab-header">The Chronicle — newest first</p>
+    <div id="history-list">
+      <div class="history-empty">No cards drawn yet. The deck awaits.</div>
+    </div>
+  </section>
+
+</div><!-- /#app -->
+
+<!-- ── Tab Bar ─────────────────────────────────────────── -->
+<nav id="tab-bar">
+  <button class="tab-btn active" data-tab="play">Play</button>
+  <button class="tab-btn" data-tab="rules">Rules</button>
+  <button class="tab-btn" data-tab="history">History</button>
+</nav>
+
+<!-- ── King's Cup Modal ────────────────────────────────── -->
+<div id="kings-cup-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+  <div class="modal-panel">
+
+    <!-- Sacred heart SVG motif -->
+    <svg class="sacred-heart-svg" viewBox="0 0 120 130" width="110" height="120" xmlns="http://www.w3.org/2000/svg">
+      <!-- Crown -->
+      <g fill="#D9A431" stroke="#A67A1A" stroke-width="0.8">
+        <polygon points="25,38 30,22 38,32 48,18 58,30 68,18 78,32 86,22 91,38"/>
+        <rect x="25" y="35" width="66" height="8" rx="2"/>
+        <circle cx="48" cy="18" r="3"/>
+        <circle cx="68" cy="18" r="3"/>
+        <circle cx="30" cy="22" r="2"/>
+        <circle cx="86" cy="22" r="2"/>
+      </g>
+      <!-- Heart shape -->
+      <path d="M60 110 C60 110 15 75 15 50 C15 35 27 25 40 28 C48 30 55 36 60 44 C65 36 72 30 80 28 C93 25 105 35 105 50 C105 75 60 110 60 110 Z"
+            fill="#AA1068" stroke="#D9A431" stroke-width="1.5"/>
+      <!-- Heart inner glow -->
+      <path d="M60 102 C60 102 22 72 22 50 C22 38 32 30 42 33 C50 35 57 40 60 48 C63 40 70 35 78 33 C88 30 98 38 98 50 C98 72 60 102 60 102 Z"
+            fill="#8B1A1A" opacity="0.5"/>
+      <!-- Flames -->
+      <g fill="#D9A431" opacity="0.9">
+        <path d="M52 27 C52 20 56 14 58 10 C57 16 60 12 61 8 C62 12 65 16 64 22 C67 17 66 12 68 8 C69 14 71 19 69 26"/>
+        <path d="M40 32 C38 25 41 18 42 14 C41 20 44 16 45 12 C46 16 47 21 46 27"/>
+        <path d="M74 32 C76 25 73 18 72 14 C73 20 70 16 69 12 C68 16 67 21 68 27"/>
+      </g>
+      <!-- Thorns around base -->
+      <g stroke="#A67A1A" stroke-width="1" fill="none">
+        <path d="M30 72 C25 70 20 74 24 78 C22 73 28 71 30 72"/>
+        <path d="M90 72 C95 70 100 74 96 78 C98 73 92 71 90 72"/>
+        <path d="M50 105 C46 108 44 114 48 115 C45 111 49 107 50 105"/>
+        <path d="M70 105 C74 108 76 114 72 115 C75 111 71 107 70 105"/>
+      </g>
+      <!-- Gold cross detail on heart -->
+      <g stroke="#D9A431" stroke-width="1.5" opacity="0.6">
+        <line x1="60" y1="52" x2="60" y2="72"/>
+        <line x1="50" y1="60" x2="70" y2="60"/>
+      </g>
+    </svg>
+
+    <h2 class="modal-title" id="modal-title">The Final King<br>Has Fallen</h2>
+
+    <p class="modal-text">
+      The cup fills. The court trembles.<br>
+      Thou must drain the King's Cup entire.<br><br>
+      May fortune favour the brave.<br>
+      Or the foolish.
+    </p>
+
+    <button id="kings-cup-dismiss" class="modal-dismiss">I have survived</button>
+  </div>
+</div>
+
+<script src="rules.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
