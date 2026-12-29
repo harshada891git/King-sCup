@@ -3,6 +3,7 @@ const RANKS = ['A','2','3','4','5','6','7','8','9','10','J','Q','K'];
 
 const SUIT_SYMBOLS = { hearts: '♥', diamonds: '♦', spades: '♠', clubs: '♣' };
 const SUIT_COLORS  = { hearts: '#AA1068', diamonds: '#4E1A81', spades: '#1A6B3A', clubs: '#169A80' };
+const roundTimers = new Set();
 
 const state = {
   deck: [],
@@ -30,7 +31,17 @@ function shuffle(arr) {
   return arr;
 }
 
+function afterRoundDelay(callback, delay) {
+  const timer = setTimeout(() => {
+    roundTimers.delete(timer);
+    callback();
+  }, delay);
+  roundTimers.add(timer);
+}
+
 function initGame() {
+  roundTimers.forEach(timer => clearTimeout(timer));
+  roundTimers.clear();
   state.deck = buildDeck();
   state.drawn = [];
   state.rules = JSON.parse(JSON.stringify(DEFAULT_RULES));
@@ -40,9 +51,10 @@ function initGame() {
   state.questionMaster = false;
 
   renderCardBack();
-  clearRulePanel();
+  renderRulePanel('<div class="rule-placeholder">Draw a card to reveal thy fate.</div>');
   renderHistory();
   renderRulesGrid();
+  hideKingsCupModal();
 }
 
 function drawCard() {
@@ -57,8 +69,8 @@ function drawCard() {
       // render card first, then show modal after animation
       animateCardFlip(card, () => {
         renderRule(card);
-            addToHistory(card);
-            setTimeout(() => showKingsCupModal(), 200);
+        addToHistory(card);
+        afterRoundDelay(showKingsCupModal, 200);
       });
       return;
     }
@@ -68,7 +80,7 @@ function drawCard() {
     renderRule(card);
     addToHistory(card);
     if (state.deck.length === 0) {
-      setTimeout(() => showDeckEmptyMessage(), 100);
+      afterRoundDelay(showDeckEmptyMessage, 100);
     }
   });
 }
@@ -79,11 +91,11 @@ function animateCardFlip(card, callback) {
   void cardEl.offsetWidth; // reflow
   cardEl.classList.add('card-flip');
 
-  setTimeout(() => {
+  afterRoundDelay(() => {
     renderCardFace(card);
   }, 140);
 
-  setTimeout(() => {
+  afterRoundDelay(() => {
     cardEl.classList.remove('card-flip');
     if (callback) callback();
   }, 280);
@@ -93,9 +105,9 @@ function renderCardBack() {
   const el = document.getElementById('card-display');
   el.className = 'card card-back';
   el.innerHTML = `
-    <div class="card-back-inner">
-      <div class="card-back-border">
-        <div class="jester-motif">
+    <span class="card-back-inner">
+      <span class="card-back-border">
+        <span class="jester-motif">
           <svg viewBox="0 0 80 80" width="70" height="70" xmlns="http://www.w3.org/2000/svg">
             <!-- Jester hat with harlequin diamonds -->
             <g fill="none" stroke="#D9A431" stroke-width="1.2">
@@ -140,10 +152,10 @@ function renderCardBack() {
             <polygon points="46,55 58,61 46,67" fill="#0D0D0D" stroke="#D9A431" stroke-width="0.5"/>
             <polygon points="58,55 70,61 58,67" fill="#D9A431" opacity="0.4"/>
           </svg>
-        </div>
-        <div class="card-back-label">♛</div>
-      </div>
-    </div>
+        </span>
+        <span class="card-back-label">♛</span>
+      </span>
+    </span>
   `;
 }
 
@@ -155,56 +167,36 @@ function renderCardFace(card) {
 
   el.className = `card card-face ${suitClass}`;
   el.innerHTML = `
-    <div class="corner top">${card.rank}<span class="suit-sym">${suitSymbol}</span></div>
-    <div class="card-center">
-      <div class="rank-large">${card.rank}</div>
-      <div class="suit-large">${suitSymbol}</div>
-    </div>
-    <div class="corner bottom">${card.rank}<span class="suit-sym">${suitSymbol}</span></div>
+    <span class="corner top">${card.rank}<span class="suit-sym">${suitSymbol}</span></span>
+    <span class="card-center">
+      <span class="rank-large">${card.rank}</span>
+      <span class="suit-large">${suitSymbol}</span>
+    </span>
+    <span class="corner bottom">${card.rank}<span class="suit-sym">${suitSymbol}</span></span>
   `;
 }
 
 function renderRule(card) {
   const rule = state.rules[card.rank];
-  const panel = document.getElementById('rule-panel');
   const suitColor = SUIT_COLORS[card.suit];
 
-  panel.innerHTML = `
-    <img class="rule-scroll-img" src="assets/background-removed.png" alt="">
-    <div class="rule-scroll-text">
-      <div class="rule-card-label">
-        <span style="color:${suitColor}">${card.rank}</span>
-        <span class="rule-name">${rule.name}</span>
-      </div>
-      <div class="rule-text">${rule.text}</div>
+  renderRulePanel(`
+    <div class="rule-card-label">
+      <span style="color:${suitColor}">${card.rank}</span>
+      <span class="rule-name">${escHtml(rule.name)}</span>
     </div>
-  `;
-  panel.classList.add('rule-reveal');
-  setTimeout(() => panel.classList.remove('rule-reveal'), 400);
-  requestAnimationFrame(() => fitRuleText(panel));
+    <div class="rule-text">${escHtml(rule.text)}</div>
+  `, true);
 }
 
-function clearRulePanel() {
+function renderRulePanel(content, reveal = false) {
   const panel = document.getElementById('rule-panel');
-  panel.innerHTML = `
-    <img class="rule-scroll-img" src="assets/background-removed.png" alt="">
-    <div class="rule-scroll-text">
-      <div class="rule-placeholder">Draw a card to reveal thy fate.</div>
-    </div>
-  `;
-}
+  panel.querySelector('.rule-scroll-text').innerHTML = content;
+  panel.classList.remove('rule-reveal');
+  if (!reveal) return;
 
-function fitRuleText(panel) {
-  const container = panel.querySelector('.rule-scroll-text');
-  const textEl = panel.querySelector('.rule-text');
-  if (!container || !textEl) return;
-
-  let size = 11;
-  textEl.style.fontSize = size + 'px';
-  while (container.scrollHeight > container.clientHeight && size > 6) {
-    size -= 0.25;
-    textEl.style.fontSize = size + 'px';
-  }
+  panel.classList.add('rule-reveal');
+  afterRoundDelay(() => panel.classList.remove('rule-reveal'), 400);
 }
 
 
@@ -236,11 +228,10 @@ function renderHistory() {
 
 
 function showDeckEmptyMessage() {
-  const panel = document.getElementById('rule-panel');
-  panel.innerHTML = `
+  renderRulePanel(`
     <div class="rule-name">The deck is spent!</div>
     <div class="rule-text">All 52 cards have been drawn. The court has survived — or has it? Start a new game to play again.</div>
-  `;
+  `);
 }
 
 function showKingsCupModal() {
@@ -361,9 +352,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initGame();
   initLoadingScreen();
 
-  document.getElementById('card-display').addEventListener('click', () => {
-    if (state.deck.length > 0) drawCard();
-  });
+  document.getElementById('card-display').addEventListener('click', drawCard);
   document.getElementById('new-game-btn').addEventListener('click', initGame);
   document.getElementById('kings-cup-dismiss').addEventListener('click', hideKingsCupModal);
 
