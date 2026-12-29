@@ -354,6 +354,10 @@ function initLoadingScreen() {
     if (pointerTiles.get(event.pointerId) === tile) return;
 
     pointerTiles.set(event.pointerId, tile);
+    if (tile.classList.contains('bouncing')) {
+      tile.classList.remove('bouncing');
+      void tile.offsetWidth;
+    }
     tile.classList.add('bouncing');
   };
 
