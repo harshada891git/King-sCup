@@ -336,13 +336,46 @@ function initLoadingScreen() {
   const screen = document.getElementById('loading-screen');
   if (!screen) return;
 
+  const tiles = Array.from(screen.querySelectorAll('.letter-tile'));
+  const pointerTiles = new Map();
+  let dismissing = false;
+
+  const clearPointer = event => pointerTiles.delete(event.pointerId);
+  const bounceTile = event => {
+    if (dismissing) return;
+
+    const slot = document.elementFromPoint(event.clientX, event.clientY)?.closest('.letter-slot');
+    if (!slot) {
+      clearPointer(event);
+      return;
+    }
+
+    const tile = slot.firstElementChild;
+    if (pointerTiles.get(event.pointerId) === tile) return;
+
+    pointerTiles.set(event.pointerId, tile);
+    tile.classList.add('bouncing');
+  };
+
+  screen.addEventListener('pointerdown', bounceTile);
+  screen.addEventListener('pointermove', bounceTile);
+  screen.addEventListener('pointerup', event => {
+    if (event.pointerType === 'touch') clearPointer(event);
+  });
+  screen.addEventListener('pointercancel', clearPointer);
+  screen.addEventListener('pointerleave', clearPointer);
+  screen.addEventListener('animationend', event => {
+    if (event.animationName === 'letterBounce') event.target.classList.remove('bouncing');
+  });
+
   screen.addEventListener('click', () => {
+    dismissing = true;
     const footer = screen.querySelector('.loading-footer');
     if (footer) footer.style.visibility = 'hidden';
 
-    const tiles = Array.from(screen.querySelectorAll('.letter-tile'));
     const shuffled = tiles.slice().sort(() => Math.random() - 0.5);
     shuffled.forEach((tile, i) => {
+      tile.classList.remove('bouncing');
       const tilt = (Math.random() < 0.5 ? -1 : 1) * (25 + Math.random() * 35);
       tile.style.setProperty('--fall-tilt', `${tilt}deg`);
       setTimeout(() => tile.classList.add('falling'), i * 60);
@@ -352,7 +385,7 @@ function initLoadingScreen() {
       screen.classList.add('hidden');
       setTimeout(() => screen.remove(), 400);
     }, tiles.length * 60 + 400);
-  });
+  }, { once: true });
 }
 
 // ─── Init ─────────────────────────────────────────────────────────────────────

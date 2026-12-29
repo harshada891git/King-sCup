@@ -816,6 +816,7 @@ html, body {
   justify-content: center;
   gap: 32px;
   cursor: pointer;
+  touch-action: none;
   transition: opacity 0.4s ease;
 }
 
@@ -839,26 +840,23 @@ html, body {
 }
 
 .letter-tile {
+  display: block;
   width: calc((94vw - 4 * clamp(4px, 2vw, 12px)) / 5);
   height: calc((94vw - 4 * clamp(4px, 2vw, 12px)) / 5);
   object-fit: contain;
-  animation: letterShake 2.4s ease-in-out infinite;
+  pointer-events: none;
   transform-origin: center bottom;
 }
 
-.letter-tile:nth-child(1) { animation-delay: 0.0s; }
-.letter-tile:nth-child(2) { animation-delay: 0.15s; }
-.letter-tile:nth-child(3) { animation-delay: 0.3s; }
-.letter-tile:nth-child(4) { animation-delay: 0.45s; }
-.letter-tile:nth-child(5) { animation-delay: 0.6s; }
+.letter-tile.bouncing {
+  animation: letterBounce 0.45s ease-out;
+}
 
-@keyframes letterShake {
-  0%, 60%, 100% { transform: rotate(0deg); }
-  65% { transform: rotate(-4deg); }
-  70% { transform: rotate(4deg); }
-  75% { transform: rotate(-3deg); }
-  80% { transform: rotate(2deg); }
-  85% { transform: rotate(0deg); }
+@keyframes letterBounce {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  35% { transform: translateY(-12px) rotate(-4deg); }
+  65% { transform: translateY(0) rotate(2deg); }
+  80% { transform: translateY(-3px) rotate(0deg); }
 }
 
 .letter-tile.falling {
