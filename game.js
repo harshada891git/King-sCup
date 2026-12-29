@@ -59,6 +59,7 @@ function initGame() {
 
 function drawCard() {
   if (state.deck.length === 0) return;
+  if (document.getElementById('loading-screen') || document.querySelector('#kings-cup-modal.visible')) return;
 
   const card = state.deck.pop();
   state.drawn.push(card);
