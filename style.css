@@ -513,12 +513,14 @@ html, body {
   border: 1px solid #1e3050;
   padding: 14px 16px;
   position: relative;
+  overflow-wrap: anywhere;
 }
 
 .rule-card-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   margin-bottom: 6px;
 }
 
@@ -532,6 +534,7 @@ html, body {
   border-radius: 5px;
   padding: 2px 9px;
   min-width: 34px;
+  flex-shrink: 0;
   text-align: center;
 }
 
@@ -543,6 +546,7 @@ html, body {
   font-size: 14px;
   width: 30px;
   height: 30px;
+  flex-shrink: 0;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -706,6 +710,7 @@ html, body {
   display: flex;
   flex-direction: column;
   gap: 2px;
+  overflow-wrap: anywhere;
 }
 
 .history-rule-name {
