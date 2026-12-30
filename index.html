@@ -59,16 +59,14 @@
     <div id="play-area">
 
       <!-- Card -->
-      <div id="card-display" class="card card-back" role="button" aria-label="Draw a card" tabindex="0"></div>
+      <button id="card-display" class="card card-back" type="button" aria-label="Draw a card"></button>
 
       <!-- Rule reveal panel -->
-      <div id="rule-panel">
-        <div class="rule-placeholder">Draw a card to reveal thy fate.</div>
-      </div>
+      <div id="rule-panel"><div class="rule-scroll-text"></div></div>
 
       <!-- Buttons -->
       <div id="action-row">
-        <button id="new-game-btn" type="button" class="btn-secondary" onclick="initGame()">
+        <button id="new-game-btn" type="button" class="btn-secondary">
           <span class="btn-icon-wrap"></span>
           <span class="btn-label">NEW GAME</span>
         </button>
