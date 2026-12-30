@@ -1,7 +1,7 @@
 /* ── Fonts ───────────────────────────────────────────────────────────────── */
 @font-face {
-  font-family: 'Canterbury';
-  src: url('assets/Canterbury.ttf') format('truetype');
+  font-family: 'CelticGaramond';
+  src: url('assets/fonts/CELTG___.TTF') format('truetype');
   font-weight: normal;
   font-style: normal;
 }
@@ -27,7 +27,7 @@
 
 html, body {
   height: 100%;
-  background-image: url('assets/newvelvet.jpg');
+  background-image: url('assets/backgrounds/background.png');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
@@ -76,7 +76,7 @@ html, body {
 }
 
 #header .subtitle {
-  font-family: 'Canterbury', serif;
+  font-family: 'CelticGaramond', serif;
   color: var(--cream);
   font-size: 13px;
   margin-top: 6px;
@@ -105,7 +105,7 @@ html, body {
   background: none;
   border: none;
   color: var(--cream);
-  font-family: 'Canterbury', serif;
+  font-family: 'CelticGaramond', serif;
   font-size: 15px;
   cursor: pointer;
   letter-spacing: 0.04em;
@@ -347,7 +347,7 @@ html, body {
 }
 
 .rule-placeholder {
-  font-family: 'Canterbury', serif;
+  font-family: 'CelticGaramond', serif;
   color: #5a3a10;
   font-size: 13px;
   text-align: center;
@@ -414,7 +414,7 @@ html, body {
 }
 
 .btn-label {
-  font-family: 'Canterbury', serif;
+  font-family: 'CelticGaramond', serif;
   font-size: 13px;
   letter-spacing: 0.08em;
   pointer-events: none;
@@ -567,7 +567,7 @@ html, body {
 }
 
 .rule-card-text {
-  font-family: 'Canterbury', serif;
+  font-family: 'CelticGaramond', serif;
   font-size: 12.5px;
   color: var(--cream);
   line-height: 1.5;
@@ -720,7 +720,7 @@ html, body {
 }
 
 .history-rule-text {
-  font-family: 'Canterbury', serif;
+  font-family: 'CelticGaramond', serif;
   font-size: 12px;
   color: var(--cream);
   line-height: 1.45;
@@ -777,7 +777,7 @@ html, body {
 }
 
 .modal-text {
-  font-family: 'Canterbury', serif;
+  font-family: 'CelticGaramond', serif;
   font-size: 14px;
   color: var(--offwhite);
   line-height: 1.65;
@@ -807,7 +807,7 @@ html, body {
   position: fixed;
   inset: 0;
   z-index: 2000;
-  background-image: url('assets/newvelvet.jpg');
+  background-image: url('assets/backgrounds/background.png');
   background-size: cover;
   background-position: center;
   display: flex;
@@ -877,7 +877,7 @@ html, body {
 }
 
 .loading-tagline {
-  font-family: 'Canterbury', serif;
+  font-family: 'CelticGaramond', serif;
   font-size: 14px;
   color: var(--offwhite);
   opacity: 0.85;
