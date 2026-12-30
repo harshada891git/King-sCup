@@ -340,6 +340,7 @@ function initLoadingScreen() {
   const pointerTiles = new Map();
   let dismissing = false;
 
+  const randomBetween = (min, max) => min + Math.random() * (max - min);
   const clearPointer = event => pointerTiles.delete(event.pointerId);
   const bounceTile = event => {
     if (dismissing) return;
@@ -358,6 +359,12 @@ function initLoadingScreen() {
       tile.classList.remove('bouncing');
       void tile.offsetWidth;
     }
+    const rotation = randomBetween(3, 8) * (Math.random() < 0.5 ? -1 : 1);
+    tile.style.setProperty('--bounce-origin', `${randomBetween(25, 75)}% ${randomBetween(25, 75)}%`);
+    tile.style.setProperty('--bounce-x', `${randomBetween(-6, 6)}px`);
+    tile.style.setProperty('--bounce-y', `${randomBetween(-18, -9)}px`);
+    tile.style.setProperty('--bounce-rot', `${rotation}deg`);
+    tile.style.setProperty('--bounce-duration', `${randomBetween(400, 520)}ms`);
     tile.classList.add('bouncing');
   };
 

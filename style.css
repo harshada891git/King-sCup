@@ -849,14 +849,15 @@ html, body {
 }
 
 .letter-tile.bouncing {
-  animation: letterBounce 0.45s ease-out;
+  transform-origin: var(--bounce-origin);
+  animation: letterBounce var(--bounce-duration) ease-out;
 }
 
 @keyframes letterBounce {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  35% { transform: translateY(-12px) rotate(-4deg); }
-  65% { transform: translateY(0) rotate(2deg); }
-  80% { transform: translateY(-3px) rotate(0deg); }
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  35% { transform: translate(var(--bounce-x), var(--bounce-y)) rotate(var(--bounce-rot)); }
+  65% { transform: translate(0, 0) rotate(calc(var(--bounce-rot) * -0.5)); }
+  80% { transform: translate(0, calc(var(--bounce-y) * 0.25)) rotate(0deg); }
 }
 
 .letter-tile.falling {
